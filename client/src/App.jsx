@@ -536,38 +536,37 @@ function App() {
   const chartLine = chartPoints.map((point, index) => `${index ? 'L' : 'M'}${point.x} ${point.y}`).join(' ');
   const chartArea = chartPoints.length ? `${chartLine} L${chartPoints.at(-1).x} 190 L${chartPoints[0].x} 190 Z` : '';
 
+  const accountUser = firebaseUser
+    ? { name: firebaseUser.displayName || firebaseUser.email || 'Signed in', email: firebaseUser.displayName ? firebaseUser.email : '', initial: (firebaseUser.displayName || firebaseUser.email || 'U').slice(0, 1).toUpperCase(), signOut: signOutFirebaseUser }
+    : account?.user
+      ? { name: account.user.displayName || account.user.email || 'Account', email: account.user.displayName ? account.user.email : '', initial: (account.user.displayName || account.user.email || 'U').slice(0, 1).toUpperCase(), signOut: async () => { await apiFetch(`${API}/auth/logout`, { method: 'POST' }); setAccount({ mode: 'signed-out' }); } }
+      : null;
+  const greetingName = (firebaseUser?.displayName || account?.user?.displayName || '').split(' ')[0];
+  const greetingHour = new Date().getHours();
+  const greeting = greetingHour < 12 ? 'Good morning' : greetingHour < 18 ? 'Good afternoon' : 'Good evening';
+
   return (
     <div className="app-shell">
       <aside className="sidebar">
         <a className="brand" href="#overview" aria-label="FlakeScope home">
           <span className="brand-mark"><span /><span /><span /></span>
           <span className="brand-name">flake<span>scope</span></span>
-          <span className="workspace-switch"><ChevronDown size={14} /></span>
-        </a>
-        <div className="workspace-label">WORKSPACE</div>
-        <div className="workspace-card"><span className="workspace-avatar">{(account?.workspace?.name || "Demo").slice(0, 1).toUpperCase()}</span><span><b>{account?.workspace?.name || "Demo workspace"}</b><small>{account?.mode === "live" ? "Workspace" : "Sample data"}</small></span><ChevronDown size={15} /></div>
+                  </a>
         <div className="nav-section-label">ANALYZE</div>
         <nav className="primary-nav" aria-label="Main navigation">
           <a className={`nav-link ${page === 'overview' ? 'active' : ''}`} href="#overview" onClick={(event) => { event.preventDefault(); setPage('overview'); }}><LayoutDashboard size={17} />Overview{page === 'overview' && <span className="nav-active-indicator" />}</a>
-          <a className="nav-link" href="#tests" onClick={(event) => { event.preventDefault(); setPage('overview'); document.getElementById('tests')?.scrollIntoView({ behavior: 'smooth' }); }}><AlertTriangle size={17} />Flaky tests<span className="nav-count">{dashboard?.recentTests?.length ?? 24}</span></a>
+          <a className="nav-link" href="#tests" onClick={(event) => { event.preventDefault(); setPage('overview'); document.getElementById('tests')?.scrollIntoView({ behavior: 'smooth' }); }}><AlertTriangle size={17} />Flaky tests{dashboard?.recentTests?.length > 0 && <span className="nav-count">{dashboard.recentTests.length}</span>}</a>
           <a className={`nav-link ${page === 'runs' ? 'active' : ''}`} href="#runs" onClick={(event) => { event.preventDefault(); setPage('runs'); }}><Activity size={17} />Test runs{page === 'runs' && <span className="nav-active-indicator" />}</a>
           <a className={`nav-link ${page === 'failures' || page === 'failure-detail' ? 'active' : ''}`} href="#failures" onClick={(event) => { event.preventDefault(); setPage('failures'); }}><BarChart3 size={17} />Failure groups{(page === 'failures' || page === 'failure-detail') && <span className="nav-active-indicator" />}</a>
         </nav>
-        <div className="nav-section-label repo-heading">REPOSITORIES <button aria-label="Add repository"><Plus size={14} /></button></div>
-        <div className="repo-link"><span className="repo-dot green" /><span>web-platform</span><MoreHorizontal size={15} /></div>
-        <div className="repo-link"><span className="repo-dot violet" /><span>api-gateway</span><MoreHorizontal size={15} /></div>
-        <button className="add-repo"><Plus size={14} />Connect a repository</button>
         <div className="sidebar-spacer" />
-        <div className="sidebar-callout"><div className="callout-icon"><Sparkles size={15} /></div><b>Make tests reliable</b><p>Connect your CI to see every flaky test in one place.</p><button>Connect CI <ArrowRight size={13} /></button><div className="callout-spark">✳</div></div>
         <a className={`nav-link bottom-link ${page === 'settings' ? 'active' : ''}`} href="#settings" onClick={(event) => { event.preventDefault(); setPage('settings'); }}><Settings2 size={17} />Settings</a>
-        <a className="nav-link bottom-link" href="#help"><CircleHelp size={17} />Help & support<ArrowRight className="tiny-arrow" size={13} /></a>
-        <div className="profile-row"><div className="profile-avatar">{(account?.user?.displayName || firebaseUser?.displayName || "Demo").slice(0, 1).toUpperCase()}</div><span><b>{account?.user?.displayName || firebaseUser?.displayName || "Demo user"}</b><small>{account?.user?.email || firebaseUser?.email || "Sample account"}</small></span>{firebaseUser && <button className="signout-button" onClick={signOutFirebaseUser}>Sign out</button>}{account?.user && <button className="signout-button" onClick={async () => { await apiFetch(`${API}/auth/logout`, { method: "POST" }); setAccount({ mode: "signed-out" }); }}>Workspace out</button>}</div>
       </aside>
 
       <main className="main-content" id="overview">
         <header className="topbar">
           <div className="breadcrumbs"><span>Workspace</span><span className="crumb-slash">/</span><b>{page === 'overview' ? 'Overview' : page === 'runs' ? 'Test runs' : page === 'report' ? 'Analysis report' : page === 'settings' ? 'Settings' : page === 'failures' || page === 'failure-detail' ? 'Failure groups' : 'Test investigation'}</b></div>
-          <div className="topbar-actions"><div className="sync-status"><span className={`status-dot ${connection}`} />{connection === 'connected' ? 'Live data' : connection === 'demo' ? 'Demo data' : connection === 'offline' ? 'API offline' : 'Connecting'}</div><span className={`ai-status-badge ${aiStatus.label === AI_EXECUTION_LABELS.ON_DEVICE ? 'on-device' : aiStatus.label === AI_EXECUTION_LABELS.CLOUD ? 'cloud' : 'local'}`} title={aiStatus.detail}><Sparkles size={13} />{aiStatus.label}</span>{firebaseUser ? <button className="secondary-button firebase-history-button" onClick={openCloudHistory}><History size={14} />History</button> : isFirebaseAuthAvailable && <button className="secondary-button firebase-history-button" onClick={handleGoogleSignIn}>Sign in with Google</button>}<button className="icon-button" aria-label="Notifications"><Bell size={17} /><i /></button><span className="topbar-divider" /><button className="help-button"><CircleHelp size={15} />Help</button></div>
+          <div className="topbar-actions"><div className="sync-status"><span className={`status-dot ${connection}`} />{connection === 'connected' ? 'Live data' : connection === 'demo' ? 'Sample data' : connection === 'offline' ? (API ? 'API offline' : 'Browser mode') : 'Connecting'}</div><span className={`ai-status-badge ${aiStatus.label === AI_EXECUTION_LABELS.ON_DEVICE ? 'on-device' : aiStatus.label === AI_EXECUTION_LABELS.CLOUD ? 'cloud' : 'local'}`} title={aiStatus.detail}><Sparkles size={13} />{aiStatus.label}</span>{firebaseUser && <button className="secondary-button firebase-history-button" onClick={openCloudHistory}><History size={14} />History</button>}{accountUser ? <div className="topbar-user"><span className="topbar-avatar">{accountUser.initial}</span><span className="topbar-user-text"><b>{accountUser.name}</b>{accountUser.email && <small>{accountUser.email}</small>}</span><button type="button" className="signout-button" onClick={accountUser.signOut}>Sign out</button></div> : isFirebaseAuthAvailable && <button type="button" className="primary-button topbar-signin" onClick={handleGoogleSignIn}><span className="google-mark">G</span>Sign in with Google</button>}</div>
         </header>
 
         <div className="page-wrap">
@@ -575,12 +574,11 @@ function App() {
           {page === 'overview' && <>
           {importMessage && <div className="success-banner"><Check size={15} />{importMessage}{sampleDataLoaded && <button type="button" onClick={() => setPage('report')}>View analysis</button>}<button onClick={() => setImportMessage('')} aria-label="Dismiss import message">×</button></div>}
           {importing && importStage && <div className="import-progress sample-progress" role="status"><span className="progress-track"><i /></span>{importStage}</div>}
-          {connection === 'demo' && <div className="demo-banner"><span className="demo-banner-icon"><Sparkles size={14} /></span><span><b>You’re viewing sample data.</b> Connect MongoDB and your CI provider to see your team’s test health.</span><a href="#setup">Set up FlakeScope <ArrowRight size={13} /></a><button aria-label="Dismiss demo notice">×</button></div>}
-          {connection === 'offline' && <div className="offline-banner"><AlertTriangle size={15} /><span>{API ? <>API connection failed at <code>{API}</code>.</> : <>Running in browser-only mode.</>} You can still analyze reports, run AI analysis, and save history with Google sign-in; the MongoDB workspace needs the API.</span><button type="button" onClick={() => refreshDashboard().catch(() => setConnection('offline'))}>Retry connection</button></div>}
+          {connection === 'offline' && API && <div className="offline-banner"><AlertTriangle size={15} /><span>{API ? <>API connection failed at <code>{API}</code>.</> : <>Running in browser-only mode.</>} You can still analyze reports, run AI analysis, and save history with Google sign-in; the MongoDB workspace needs the API.</span><button type="button" onClick={() => refreshDashboard().catch(() => setConnection('offline'))}>Retry connection</button></div>}
 
           <section className="page-heading">
-            <div><div className="eyebrow"><span className="eyebrow-line" />{new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date()).toUpperCase()}</div><h1>Good morning, Jordan <span className="wave">✳</span></h1><p className="heading-subtitle">Here’s what’s happening with your test health.</p></div>
-            <div className="heading-actions"><button className="secondary-button"><GitBranch size={15} />All repositories<ChevronDown size={14} /></button><button className="secondary-button" onClick={loadSampleData} disabled={importing}><Sparkles size={15} />{sampleDataLoaded ? 'Reload Sample Data' : 'Load Sample Data'}</button><button className="primary-button" onClick={() => { setImportError(''); setFileName(''); setPrivacyPreview(null); setImportOpen(true); }}><Upload size={15} />Import test log</button></div>
+            <div><div className="eyebrow"><span className="eyebrow-line" />{new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date()).toUpperCase()}</div><h1>{greetingName ? `${greeting}, ${greetingName}` : 'Welcome to FlakeScope'} <span className="wave">✳</span></h1><p className="heading-subtitle">Here’s what’s happening with your test health.</p></div>
+            <div className="heading-actions"><button className="secondary-button" onClick={loadSampleData} disabled={importing}><Sparkles size={15} />{sampleDataLoaded ? 'Reload Sample Data' : 'Load Sample Data'}</button><button className="primary-button" onClick={() => { setImportError(''); setFileName(''); setPrivacyPreview(null); setImportOpen(true); }}><Upload size={15} />Import test log</button></div>
           </section>
 
           <section className="metrics-grid" aria-label="Test health summary">
@@ -644,7 +642,7 @@ function App() {
           <div className="dialog-heading"><span className="dialog-icon"><Upload size={17} /></span><button className="dialog-close" onClick={() => setImportOpen(false)} aria-label="Close dialog"><X size={17} /></button><h2 id="import-title">Import a test run</h2><p>Upload a Jest JSON report or Jest/Vitest terminal output to start tracking test reliability.</p></div>
           <form className="import-form" onSubmit={importRun}>
             <label className="file-drop"><input name="logFile" type="file" accept=".json,.txt,.log,application/json,text/plain" multiple onChange={async (event) => { const files = [...(event.target.files || [])]; setFileName(files.length > 1 ? `${files.length} reports selected` : files[0]?.name || ''); setPrivacyPreview(null); if (files[0]) { try { setPrivacyPreview(await previewFileInWorker(files[0])); } catch (error) { setImportError(error.message); } } }} required /><span className="file-drop-icon"><Upload size={17} /></span><b>{fileName || 'Choose test reports'}</b><small>Jest JSON, .txt, or .log · up to 20 files, 4 MB each</small></label>
-            <details className="privacy-preview" open><summary><ShieldCheck size={14} />Privacy preview · sanitized text only</summary><p>{privacyPreview?.redactionSummary?.totalRedactions ?? 0} values masked. This preview is generated locally; the original file stays in this browser.</p><pre>{privacyPreview ? `${privacyPreview.text}${privacyPreview.truncated ? '\n… preview truncated' : ''}` : 'Choose a file to create a sanitized preview.'}</pre></details><div className="form-row"><label>Repository<input name="repository" defaultValue="acme/web-platform" required /></label><label>Branch<input name="branch" defaultValue="main" required /></label></div>
+            <details className="privacy-preview" open><summary><ShieldCheck size={14} />Privacy preview · sanitized text only</summary><p>{privacyPreview?.redactionSummary?.totalRedactions ?? 0} values masked. This preview is generated locally; the original file stays in this browser.</p><pre>{privacyPreview ? `${privacyPreview.text}${privacyPreview.truncated ? '\n… preview truncated' : ''}` : 'Choose a file to create a sanitized preview.'}</pre></details><div className="form-row"><label>Repository<input name="repository" placeholder="owner/repository" required /></label><label>Branch<input name="branch" defaultValue="main" required /></label></div>
             <div className="form-row"><label>Test runner<select name="runner" defaultValue="Auto-detect"><option>Auto-detect</option><option>Jest</option><option>Vitest</option><option>Pytest</option></select></label><label>Commit<input name="commit" placeholder="Optional SHA" /></label></div>
             {importError && <div className="dialog-error"><AlertTriangle size={14} />{importError}</div>}
             {importing && <div className="import-progress" role="status"><span className="progress-track"><i /></span>{importStage}</div>}
