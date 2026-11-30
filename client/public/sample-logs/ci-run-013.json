@@ -1,0 +1,111 @@
+{
+  "runId": "ci-run-013",
+  "commit": "b27d19a",
+  "runner": "Jest",
+  "os": "ubuntu-latest",
+  "timestamp": "2026-01-29T12:15:00.000Z",
+  "testResults": [
+    {
+      "name": "src/ci/reliability.test.js",
+      "endTime": "2026-01-29T12:15:00.000Z",
+      "assertionResults": [
+        {
+          "fullName": "test_authentication_success",
+          "title": "test_authentication_success",
+          "status": "passed",
+          "duration": 48
+        },
+        {
+          "fullName": "test_rejects_invalid_password",
+          "title": "test_rejects_invalid_password",
+          "status": "passed",
+          "duration": 51
+        },
+        {
+          "fullName": "test_profile_loads",
+          "title": "test_profile_loads",
+          "status": "passed",
+          "duration": 10
+        },
+        {
+          "fullName": "test_user_creation",
+          "title": "test_user_creation",
+          "status": "passed",
+          "duration": 13
+        },
+        {
+          "fullName": "test_user_cleanup",
+          "title": "test_user_cleanup",
+          "status": "passed",
+          "duration": 16
+        },
+        {
+          "fullName": "test_order_dependent_session",
+          "title": "test_order_dependent_session",
+          "status": "failed",
+          "duration": 19,
+          "failureMessages": [
+            "Expected deleted session to be absent; stale cleanup state leaked between tests.\n    at Object.<anonymous> (src/sessions/order.test.js:38:7)\n    at runTest (node:internal/test_runner:1054:9)\n    diagnostic contact: dev.lead@internal-corp.local from 10.24.88.12"
+          ]
+        },
+        {
+          "fullName": "test_user_lookup",
+          "title": "test_user_lookup",
+          "status": "passed",
+          "duration": 22
+        },
+        {
+          "fullName": "test_session_refresh",
+          "title": "test_session_refresh",
+          "status": "passed",
+          "duration": 25
+        },
+        {
+          "fullName": "test_permission_denied",
+          "title": "test_permission_denied",
+          "status": "passed",
+          "duration": 28
+        },
+        {
+          "fullName": "test_timeout_race_condition",
+          "title": "test_timeout_race_condition",
+          "status": "passed",
+          "duration": 244
+        },
+        {
+          "fullName": "test_resource_pressure_retry",
+          "title": "test_resource_pressure_retry",
+          "status": "passed",
+          "duration": 106
+        },
+        {
+          "fullName": "test_network_mock_timeout",
+          "title": "test_network_mock_timeout",
+          "status": "passed",
+          "duration": 37
+        },
+        {
+          "fullName": "test_payment_webhook_delivery",
+          "title": "test_payment_webhook_delivery",
+          "status": "failed",
+          "duration": 40,
+          "failureMessages": [
+            "Expected webhook delivery to complete, received status 503.\n    at verifyWebhook (src/webhooks/payment.test.js:117:9)\n    fake fixture credential: api_key=sk_test_fake12345"
+          ]
+        },
+        {
+          "fullName": "test_settings_roundtrip",
+          "title": "test_settings_roundtrip",
+          "status": "passed",
+          "duration": 43
+        },
+        {
+          "fullName": "test_health_endpoint",
+          "title": "test_health_endpoint",
+          "status": "passed",
+          "duration": 46
+        }
+      ]
+    }
+  ]
+}

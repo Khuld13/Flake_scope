@@ -1,0 +1,108 @@
+{
+  "runId": "ci-run-006",
+  "commit": "a14c0f2",
+  "runner": "Jest",
+  "os": "macos-latest",
+  "timestamp": "2026-01-15T14:15:00.000Z",
+  "testResults": [
+    {
+      "name": "src/ci/reliability.test.js",
+      "endTime": "2026-01-15T14:15:00.000Z",
+      "assertionResults": [
+        {
+          "fullName": "test_authentication_success",
+          "title": "test_authentication_success",
+          "status": "passed",
+          "duration": 43
+        },
+        {
+          "fullName": "test_rejects_invalid_password",
+          "title": "test_rejects_invalid_password",
+          "status": "passed",
+          "duration": 46
+        },
+        {
+          "fullName": "test_profile_loads",
+          "title": "test_profile_loads",
+          "status": "passed",
+          "duration": 49
+        },
+        {
+          "fullName": "test_user_creation",
+          "title": "test_user_creation",
+          "status": "passed",
+          "duration": 8
+        },
+        {
+          "fullName": "test_user_cleanup",
+          "title": "test_user_cleanup",
+          "status": "passed",
+          "duration": 11
+        },
+        {
+          "fullName": "test_user_lookup",
+          "title": "test_user_lookup",
+          "status": "passed",
+          "duration": 14
+        },
+        {
+          "fullName": "test_order_dependent_session",
+          "title": "test_order_dependent_session",
+          "status": "passed",
+          "duration": 17
+        },
+        {
+          "fullName": "test_session_refresh",
+          "title": "test_session_refresh",
+          "status": "passed",
+          "duration": 20
+        },
+        {
+          "fullName": "test_permission_denied",
+          "title": "test_permission_denied",
+          "status": "passed",
+          "duration": 23
+        },
+        {
+          "fullName": "test_timeout_race_condition",
+          "title": "test_timeout_race_condition",
+          "status": "passed",
+          "duration": 257
+        },
+        {
+          "fullName": "test_resource_pressure_retry",
+          "title": "test_resource_pressure_retry",
+          "status": "passed",
+          "duration": 90
+        },
+        {
+          "fullName": "test_network_mock_timeout",
+          "title": "test_network_mock_timeout",
+          "status": "passed",
+          "duration": 32
+        },
+        {
+          "fullName": "test_payment_webhook_delivery",
+          "title": "test_payment_webhook_delivery",
+          "status": "failed",
+          "duration": 35,
+          "failureMessages": [
+            "Expected webhook delivery to complete, received status 503.\n    at verifyWebhook (src/webhooks/payment.test.js:117:9)\n    fake fixture credential: api_key=sk_test_fake12345"
+          ]
+        },
+        {
+          "fullName": "test_settings_roundtrip",
+          "title": "test_settings_roundtrip",
+          "status": "passed",
+          "duration": 38
+        },
+        {
+          "fullName": "test_health_endpoint",
+          "title": "test_health_endpoint",
+          "status": "passed",
+          "duration": 41
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "runId": "ci-run-007",
+  "commit": "a14c0f2",
+  "runner": "Jest",
+  "os": "ubuntu-latest",
+  "timestamp": "2026-01-17T15:15:00.000Z",
+  "testResults": [
+    {
+      "name": "src/ci/reliability.test.js",
+      "endTime": "2026-01-17T15:15:00.000Z",
+      "assertionResults": [
+        {
+          "fullName": "test_authentication_success",
+          "title": "test_authentication_success",
+          "status": "passed",
+          "duration": 50
+        },
+        {
+          "fullName": "test_rejects_invalid_password",
+          "title": "test_rejects_invalid_password",
+          "status": "passed",
+          "duration": 9
+        },
+        {
+          "fullName": "test_profile_loads",
+          "title": "test_profile_loads",
+          "status": "passed",
+          "duration": 12
+        },
+        {
+          "fullName": "test_user_creation",
+          "title": "test_user_creation",
+          "status": "passed",
+          "duration": 15
+        },
+        {
+          "fullName": "test_user_cleanup",
+          "title": "test_user_cleanup",
+          "status": "passed",
+          "duration": 18
+        },
+        {
+          "fullName": "test_order_dependent_session",
+          "title": "test_order_dependent_session",
+          "status": "failed",
+          "duration": 21,
+          "failureMessages": [
+            "Expected deleted session to be absent; stale cleanup state leaked between tests.\n    at Object.<anonymous> (src/sessions/order.test.js:38:7)\n    at runTest (node:internal/test_runner:1054:9)\n    diagnostic contact: dev.lead@internal-corp.local from 10.24.88.12"
+          ]
+        },
+        {
+          "fullName": "test_user_lookup",
+          "title": "test_user_lookup",
+          "status": "passed",
+          "duration": 24
+        },
+        {
+          "fullName": "test_session_refresh",
+          "title": "test_session_refresh",
+          "status": "passed",
+          "duration": 27
+        },
+        {
+          "fullName": "test_permission_denied",
+          "title": "test_permission_denied",
+          "status": "passed",
+          "duration": 30
+        },
+        {
+          "fullName": "test_timeout_race_condition",
+          "title": "test_timeout_race_condition",
+          "status": "failed",
+          "duration": 270,
+          "failureMessages": [
+            "Exceeded 250ms timeout while waiting for the async cache flush (attempt 7).\n    at flushUserCache (src/cache/userCache.test.js:48:11)\n    at async Object.<anonymous> (src/cache/userCache.test.js:92:5)"
+          ]
+        },
+        {
+          "fullName": "test_resource_pressure_retry",
+          "title": "test_resource_pressure_retry",
+          "status": "passed",
+          "duration": 98
+        },
+        {
+          "fullName": "test_network_mock_timeout",
+          "title": "test_network_mock_timeout",
+          "status": "passed",
+          "duration": 39
+        },
+        {
+          "fullName": "test_payment_webhook_delivery",
+          "title": "test_payment_webhook_delivery",
+          "status": "failed",
+          "duration": 42,
+          "failureMessages": [
+            "Expected webhook delivery to complete, received status 503.\n    at verifyWebhook (src/webhooks/payment.test.js:117:9)\n    fake fixture credential: api_key=sk_test_fake12345"
+          ]
+        },
+        {
+          "fullName": "test_settings_roundtrip",
+          "title": "test_settings_roundtrip",
+          "status": "passed",
+          "duration": 45
+        },
+        {
+          "fullName": "test_health_endpoint",
+          "title": "test_health_endpoint",
+          "status": "passed",
+          "duration": 48
+        }
+      ]
+    }
+  ]
+}

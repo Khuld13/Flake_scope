@@ -1,0 +1,35 @@
+name: Tests and FlakeScope
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Run Jest and write a JSON report
+        id: test-suite
+        run: npm test -- --json --outputFile=flakescope-results.json
+        continue-on-error: true
+      - name: Send report to FlakeScope
+        if: always() && hashFiles('flakescope-results.json') != ''
+        env:
+          FLAKESCOPE_API_URL: ${{ secrets.FLAKESCOPE_API_URL }}
+          FLAKESCOPE_INGEST_TOKEN: ${{ secrets.FLAKESCOPE_INGEST_TOKEN }}
+          FLAKESCOPE_REPORT_PATH: flakescope-results.json
+        run: |
+          if [ -z "$FLAKESCOPE_API_URL" ] || [ -z "$FLAKESCOPE_INGEST_TOKEN" ]; then
+            echo "::notice::FlakeScope secrets are not configured; skipping report upload."
+            exit 0
+          fi
+          node scripts/submit-github-report.mjs
+      - name: Preserve the test result as the job result
+        if: always() && steps.test-suite.outcome == 'failure'
+        run: exit 1

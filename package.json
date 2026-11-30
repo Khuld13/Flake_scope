@@ -1,0 +1,28 @@
+{
+  "name": "flakescope",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A test failure investigation dashboard for flaky test suites.",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev --workspace server\" \"npm run dev --workspace client\"",
+    "dev:server": "npm run dev --workspace server",
+    "dev:client": "npm run dev --workspace client",
+    "test": "npm run test --workspace server && node --test client/src/privacyScrubber.test.js client/src/core/testLogParser.test.js client/src/core/analysisPipeline.test.js client/src/core/sampleLogs.test.js client/src/ai/hybridAi.test.js client/src/firebase/sessions.test.js",
+    "samples:generate": "node scripts/generate-sample-logs.mjs",
+    "build": "npm run build --workspace client",
+    "start": "npm run start --workspace server"
+  },
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "dependencies": {
+    "firebase": "^13.4.0"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "numFailedTests": 2,
+  "numPassedTests": 5,
+  "numPendingTests": 1,
+  "testResults": [
+    {
+      "name": "src/api/retry.test.js",
+      "assertionResults": [
+        { "fullName": "retries a temporary gateway failure", "status": "failed", "duration": 42, "failureMessages": ["Request failed with status 503\n    at retryRequest (src/api/client.js:42:8)"] },
+        { "fullName": "returns a successful response", "status": "passed", "duration": 18 },
+        { "fullName": "preserves the request body", "status": "passed", "duration": 12 },
+        { "fullName": "stops retrying after the limit", "status": "passed", "duration": 9 }
+      ]
+    },
+    {
+      "name": "src/checkout/payment.test.js",
+      "assertionResults": [
+        { "fullName": "handles an unavailable payment gateway", "status": "failed", "duration": 37, "failureMessages": ["Request failed with status 503\n    at chargeCard (src/checkout/payment.js:28:4)"] },
+        { "fullName": "rejects an expired card", "status": "passed", "duration": 21 },
+        { "fullName": "keeps the cart after payment failure", "status": "passed", "duration": 14 },
+        { "fullName": "supports a saved payment method", "status": "skipped", "duration": 0 }
+      ]
+    }
+  ]
+}

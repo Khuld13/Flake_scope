@@ -1,0 +1,708 @@
+{
+  "dataset": "FlakeScope Node/Jest CI reliability demo",
+  "version": 1,
+  "generatedAt": "2026-11-22T00:00:00.000Z",
+  "description": "50 deterministic synthetic CI runs with flaky, order-dependent, and stable test behavior. All credentials and identities are intentionally fake.",
+  "testCount": 15,
+  "runCount": 50,
+  "runs": [
+    {
+      "runId": "ci-run-001",
+      "file": "ci-run-001.json",
+      "timestamp": "2026-01-05T09:15:00.000Z",
+      "commit": "a14c0f2",
+      "runner": "Jest / ubuntu-latest",
+      "totalTests": 15,
+      "passed": 13,
+      "failed": 2,
+      "failedTests": [
+        "test_order_dependent_session",
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-002",
+      "file": "ci-run-002.json",
+      "timestamp": "2026-01-07T10:15:00.000Z",
+      "commit": "a14c0f2",
+      "runner": "Jest / windows-latest",
+      "totalTests": 15,
+      "passed": 14,
+      "failed": 1,
+      "failedTests": [
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-003",
+      "file": "ci-run-003.json",
+      "timestamp": "2026-01-09T11:15:00.000Z",
+      "commit": "a14c0f2",
+      "runner": "Jest / macos-latest",
+      "totalTests": 15,
+      "passed": 12,
+      "failed": 3,
+      "failedTests": [
+        "test_order_dependent_session",
+        "test_timeout_race_condition",
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-004",
+      "file": "ci-run-004.json",
+      "timestamp": "2026-01-11T12:15:00.000Z",
+      "commit": "a14c0f2",
+      "runner": "Jest / ubuntu-latest",
+      "totalTests": 15,
+      "passed": 14,
+      "failed": 1,
+      "failedTests": [
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-005",
+      "file": "ci-run-005.json",
+      "timestamp": "2026-01-13T13:15:00.000Z",
+      "commit": "a14c0f2",
+      "runner": "Jest / windows-latest",
+      "totalTests": 15,
+      "passed": 12,
+      "failed": 3,
+      "failedTests": [
+        "test_order_dependent_session",
+        "test_resource_pressure_retry",
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-006",
+      "file": "ci-run-006.json",
+      "timestamp": "2026-01-15T14:15:00.000Z",
+      "commit": "a14c0f2",
+      "runner": "Jest / macos-latest",
+      "totalTests": 15,
+      "passed": 14,
+      "failed": 1,
+      "failedTests": [
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-007",
+      "file": "ci-run-007.json",
+      "timestamp": "2026-01-17T15:15:00.000Z",
+      "commit": "a14c0f2",
+      "runner": "Jest / ubuntu-latest",
+      "totalTests": 15,
+      "passed": 12,
+      "failed": 3,
+      "failedTests": [
+        "test_order_dependent_session",
+        "test_timeout_race_condition",
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-008",
+      "file": "ci-run-008.json",
+      "timestamp": "2026-01-19T16:15:00.000Z",
+      "commit": "a14c0f2",
+      "runner": "Jest / windows-latest",
+      "totalTests": 15,
+      "passed": 13,
+      "failed": 2,
+      "failedTests": [
+        "test_network_mock_timeout",
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-009",
+      "file": "ci-run-009.json",
+      "timestamp": "2026-01-21T17:15:00.000Z",
+      "commit": "a14c0f2",
+      "runner": "Jest / macos-latest",
+      "totalTests": 15,
+      "passed": 13,
+      "failed": 2,
+      "failedTests": [
+        "test_order_dependent_session",
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-010",
+      "file": "ci-run-010.json",
+      "timestamp": "2026-01-23T09:15:00.000Z",
+      "commit": "a14c0f2",
+      "runner": "Jest / ubuntu-latest",
+      "totalTests": 15,
+      "passed": 14,
+      "failed": 1,
+      "failedTests": [
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-011",
+      "file": "ci-run-011.json",
+      "timestamp": "2026-01-25T10:15:00.000Z",
+      "commit": "b27d19a",
+      "runner": "Jest / windows-latest",
+      "totalTests": 15,
+      "passed": 11,
+      "failed": 4,
+      "failedTests": [
+        "test_order_dependent_session",
+        "test_timeout_race_condition",
+        "test_resource_pressure_retry",
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-012",
+      "file": "ci-run-012.json",
+      "timestamp": "2026-01-27T11:15:00.000Z",
+      "commit": "b27d19a",
+      "runner": "Jest / macos-latest",
+      "totalTests": 15,
+      "passed": 14,
+      "failed": 1,
+      "failedTests": [
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-013",
+      "file": "ci-run-013.json",
+      "timestamp": "2026-01-29T12:15:00.000Z",
+      "commit": "b27d19a",
+      "runner": "Jest / ubuntu-latest",
+      "totalTests": 15,
+      "passed": 13,
+      "failed": 2,
+      "failedTests": [
+        "test_order_dependent_session",
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-014",
+      "file": "ci-run-014.json",
+      "timestamp": "2026-01-31T13:15:00.000Z",
+      "commit": "b27d19a",
+      "runner": "Jest / windows-latest",
+      "totalTests": 15,
+      "passed": 14,
+      "failed": 1,
+      "failedTests": [
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-015",
+      "file": "ci-run-015.json",
+      "timestamp": "2026-02-02T14:15:00.000Z",
+      "commit": "b27d19a",
+      "runner": "Jest / macos-latest",
+      "totalTests": 15,
+      "passed": 12,
+      "failed": 3,
+      "failedTests": [
+        "test_order_dependent_session",
+        "test_timeout_race_condition",
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-016",
+      "file": "ci-run-016.json",
+      "timestamp": "2026-02-04T15:15:00.000Z",
+      "commit": "b27d19a",
+      "runner": "Jest / ubuntu-latest",
+      "totalTests": 15,
+      "passed": 14,
+      "failed": 1,
+      "failedTests": [
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-017",
+      "file": "ci-run-017.json",
+      "timestamp": "2026-02-06T16:15:00.000Z",
+      "commit": "b27d19a",
+      "runner": "Jest / windows-latest",
+      "totalTests": 15,
+      "passed": 12,
+      "failed": 3,
+      "failedTests": [
+        "test_order_dependent_session",
+        "test_resource_pressure_retry",
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-018",
+      "file": "ci-run-018.json",
+      "timestamp": "2026-02-08T17:15:00.000Z",
+      "commit": "b27d19a",
+      "runner": "Jest / macos-latest",
+      "totalTests": 15,
+      "passed": 15,
+      "failed": 0,
+      "failedTests": []
+    },
+    {
+      "runId": "ci-run-019",
+      "file": "ci-run-019.json",
+      "timestamp": "2026-02-10T09:15:00.000Z",
+      "commit": "b27d19a",
+      "runner": "Jest / ubuntu-latest",
+      "totalTests": 15,
+      "passed": 11,
+      "failed": 4,
+      "failedTests": [
+        "test_order_dependent_session",
+        "test_timeout_race_condition",
+        "test_network_mock_timeout",
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-020",
+      "file": "ci-run-020.json",
+      "timestamp": "2026-02-12T10:15:00.000Z",
+      "commit": "b27d19a",
+      "runner": "Jest / windows-latest",
+      "totalTests": 15,
+      "passed": 14,
+      "failed": 1,
+      "failedTests": [
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-021",
+      "file": "ci-run-021.json",
+      "timestamp": "2026-02-14T11:15:00.000Z",
+      "commit": "c38e2f1",
+      "runner": "Jest / macos-latest",
+      "totalTests": 15,
+      "passed": 13,
+      "failed": 2,
+      "failedTests": [
+        "test_order_dependent_session",
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-022",
+      "file": "ci-run-022.json",
+      "timestamp": "2026-02-16T12:15:00.000Z",
+      "commit": "c38e2f1",
+      "runner": "Jest / ubuntu-latest",
+      "totalTests": 15,
+      "passed": 14,
+      "failed": 1,
+      "failedTests": [
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-023",
+      "file": "ci-run-023.json",
+      "timestamp": "2026-02-18T13:15:00.000Z",
+      "commit": "c38e2f1",
+      "runner": "Jest / windows-latest",
+      "totalTests": 15,
+      "passed": 11,
+      "failed": 4,
+      "failedTests": [
+        "test_order_dependent_session",
+        "test_timeout_race_condition",
+        "test_resource_pressure_retry",
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-024",
+      "file": "ci-run-024.json",
+      "timestamp": "2026-02-20T14:15:00.000Z",
+      "commit": "c38e2f1",
+      "runner": "Jest / macos-latest",
+      "totalTests": 15,
+      "passed": 14,
+      "failed": 1,
+      "failedTests": [
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-025",
+      "file": "ci-run-025.json",
+      "timestamp": "2026-02-22T15:15:00.000Z",
+      "commit": "c38e2f1",
+      "runner": "Jest / ubuntu-latest",
+      "totalTests": 15,
+      "passed": 13,
+      "failed": 2,
+      "failedTests": [
+        "test_order_dependent_session",
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-026",
+      "file": "ci-run-026.json",
+      "timestamp": "2026-02-24T16:15:00.000Z",
+      "commit": "c38e2f1",
+      "runner": "Jest / windows-latest",
+      "totalTests": 15,
+      "passed": 14,
+      "failed": 1,
+      "failedTests": [
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-027",
+      "file": "ci-run-027.json",
+      "timestamp": "2026-02-26T17:15:00.000Z",
+      "commit": "c38e2f1",
+      "runner": "Jest / macos-latest",
+      "totalTests": 15,
+      "passed": 12,
+      "failed": 3,
+      "failedTests": [
+        "test_order_dependent_session",
+        "test_timeout_race_condition",
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-028",
+      "file": "ci-run-028.json",
+      "timestamp": "2026-02-28T09:15:00.000Z",
+      "commit": "c38e2f1",
+      "runner": "Jest / ubuntu-latest",
+      "totalTests": 15,
+      "passed": 14,
+      "failed": 1,
+      "failedTests": [
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-029",
+      "file": "ci-run-029.json",
+      "timestamp": "2026-03-02T10:15:00.000Z",
+      "commit": "c38e2f1",
+      "runner": "Jest / windows-latest",
+      "totalTests": 15,
+      "passed": 12,
+      "failed": 3,
+      "failedTests": [
+        "test_order_dependent_session",
+        "test_resource_pressure_retry",
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-030",
+      "file": "ci-run-030.json",
+      "timestamp": "2026-03-04T11:15:00.000Z",
+      "commit": "c38e2f1",
+      "runner": "Jest / macos-latest",
+      "totalTests": 15,
+      "passed": 13,
+      "failed": 2,
+      "failedTests": [
+        "test_network_mock_timeout",
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-031",
+      "file": "ci-run-031.json",
+      "timestamp": "2026-03-06T12:15:00.000Z",
+      "commit": "d49a703",
+      "runner": "Jest / ubuntu-latest",
+      "totalTests": 15,
+      "passed": 12,
+      "failed": 3,
+      "failedTests": [
+        "test_order_dependent_session",
+        "test_timeout_race_condition",
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-032",
+      "file": "ci-run-032.json",
+      "timestamp": "2026-03-08T13:15:00.000Z",
+      "commit": "d49a703",
+      "runner": "Jest / windows-latest",
+      "totalTests": 15,
+      "passed": 14,
+      "failed": 1,
+      "failedTests": [
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-033",
+      "file": "ci-run-033.json",
+      "timestamp": "2026-03-10T14:15:00.000Z",
+      "commit": "d49a703",
+      "runner": "Jest / macos-latest",
+      "totalTests": 15,
+      "passed": 13,
+      "failed": 2,
+      "failedTests": [
+        "test_order_dependent_session",
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-034",
+      "file": "ci-run-034.json",
+      "timestamp": "2026-03-12T15:15:00.000Z",
+      "commit": "d49a703",
+      "runner": "Jest / ubuntu-latest",
+      "totalTests": 15,
+      "passed": 14,
+      "failed": 1,
+      "failedTests": [
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-035",
+      "file": "ci-run-035.json",
+      "timestamp": "2026-03-14T16:15:00.000Z",
+      "commit": "d49a703",
+      "runner": "Jest / windows-latest",
+      "totalTests": 15,
+      "passed": 11,
+      "failed": 4,
+      "failedTests": [
+        "test_order_dependent_session",
+        "test_timeout_race_condition",
+        "test_resource_pressure_retry",
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-036",
+      "file": "ci-run-036.json",
+      "timestamp": "2026-03-16T17:15:00.000Z",
+      "commit": "d49a703",
+      "runner": "Jest / macos-latest",
+      "totalTests": 15,
+      "passed": 14,
+      "failed": 1,
+      "failedTests": [
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-037",
+      "file": "ci-run-037.json",
+      "timestamp": "2026-03-18T09:15:00.000Z",
+      "commit": "d49a703",
+      "runner": "Jest / ubuntu-latest",
+      "totalTests": 15,
+      "passed": 13,
+      "failed": 2,
+      "failedTests": [
+        "test_order_dependent_session",
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-038",
+      "file": "ci-run-038.json",
+      "timestamp": "2026-03-20T10:15:00.000Z",
+      "commit": "d49a703",
+      "runner": "Jest / windows-latest",
+      "totalTests": 15,
+      "passed": 14,
+      "failed": 1,
+      "failedTests": [
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-039",
+      "file": "ci-run-039.json",
+      "timestamp": "2026-03-22T11:15:00.000Z",
+      "commit": "d49a703",
+      "runner": "Jest / macos-latest",
+      "totalTests": 15,
+      "passed": 12,
+      "failed": 3,
+      "failedTests": [
+        "test_order_dependent_session",
+        "test_timeout_race_condition",
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-040",
+      "file": "ci-run-040.json",
+      "timestamp": "2026-03-24T12:15:00.000Z",
+      "commit": "d49a703",
+      "runner": "Jest / ubuntu-latest",
+      "totalTests": 15,
+      "passed": 14,
+      "failed": 1,
+      "failedTests": [
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-041",
+      "file": "ci-run-041.json",
+      "timestamp": "2026-03-26T13:15:00.000Z",
+      "commit": "e5bc814",
+      "runner": "Jest / windows-latest",
+      "totalTests": 15,
+      "passed": 11,
+      "failed": 4,
+      "failedTests": [
+        "test_order_dependent_session",
+        "test_resource_pressure_retry",
+        "test_network_mock_timeout",
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-042",
+      "file": "ci-run-042.json",
+      "timestamp": "2026-03-28T14:15:00.000Z",
+      "commit": "e5bc814",
+      "runner": "Jest / macos-latest",
+      "totalTests": 15,
+      "passed": 14,
+      "failed": 1,
+      "failedTests": [
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-043",
+      "file": "ci-run-043.json",
+      "timestamp": "2026-03-30T15:15:00.000Z",
+      "commit": "e5bc814",
+      "runner": "Jest / ubuntu-latest",
+      "totalTests": 15,
+      "passed": 12,
+      "failed": 3,
+      "failedTests": [
+        "test_order_dependent_session",
+        "test_timeout_race_condition",
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-044",
+      "file": "ci-run-044.json",
+      "timestamp": "2026-04-01T16:15:00.000Z",
+      "commit": "e5bc814",
+      "runner": "Jest / windows-latest",
+      "totalTests": 15,
+      "passed": 14,
+      "failed": 1,
+      "failedTests": [
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-045",
+      "file": "ci-run-045.json",
+      "timestamp": "2026-04-03T17:15:00.000Z",
+      "commit": "e5bc814",
+      "runner": "Jest / macos-latest",
+      "totalTests": 15,
+      "passed": 13,
+      "failed": 2,
+      "failedTests": [
+        "test_order_dependent_session",
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-046",
+      "file": "ci-run-046.json",
+      "timestamp": "2026-04-05T09:15:00.000Z",
+      "commit": "e5bc814",
+      "runner": "Jest / ubuntu-latest",
+      "totalTests": 15,
+      "passed": 14,
+      "failed": 1,
+      "failedTests": [
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-047",
+      "file": "ci-run-047.json",
+      "timestamp": "2026-04-07T10:15:00.000Z",
+      "commit": "e5bc814",
+      "runner": "Jest / windows-latest",
+      "totalTests": 15,
+      "passed": 11,
+      "failed": 4,
+      "failedTests": [
+        "test_order_dependent_session",
+        "test_timeout_race_condition",
+        "test_resource_pressure_retry",
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-048",
+      "file": "ci-run-048.json",
+      "timestamp": "2026-04-09T11:15:00.000Z",
+      "commit": "e5bc814",
+      "runner": "Jest / macos-latest",
+      "totalTests": 15,
+      "passed": 14,
+      "failed": 1,
+      "failedTests": [
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-049",
+      "file": "ci-run-049.json",
+      "timestamp": "2026-04-11T12:15:00.000Z",
+      "commit": "e5bc814",
+      "runner": "Jest / ubuntu-latest",
+      "totalTests": 15,
+      "passed": 12,
+      "failed": 3,
+      "failedTests": [
+        "test_order_dependent_session",
+        "test_network_mock_timeout",
+        "test_payment_webhook_delivery"
+      ]
+    },
+    {
+      "runId": "ci-run-050",
+      "file": "ci-run-050.json",
+      "timestamp": "2026-04-13T13:15:00.000Z",
+      "commit": "e5bc814",
+      "runner": "Jest / windows-latest",
+      "totalTests": 15,
+      "passed": 14,
+      "failed": 1,
+      "failedTests": [
+        "test_payment_webhook_delivery"
+      ]
+    }
+  ]
+}
